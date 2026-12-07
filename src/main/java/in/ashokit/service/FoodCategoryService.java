@@ -53,7 +53,7 @@ public class FoodCategoryService {
         }
     }
 
-    public FoodCategoryResponseDTO deleteCategory(Long id)
+    public FoodCategoryResponseDTO deleteCategoryById(Long id)
     {
         Optional<FoodCategory> byId = foodCategoryRepository.findById(id);
         if(byId.isPresent())

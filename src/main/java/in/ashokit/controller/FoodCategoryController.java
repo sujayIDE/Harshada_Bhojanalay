@@ -35,7 +35,7 @@ public class FoodCategoryController {
     @DeleteMapping("/deleteFoodCategory/{id}")
     public ResponseEntity<FoodCategoryResponseDTO> deleteFoodCategory(@PathVariable Long id)
     {
-        FoodCategoryResponseDTO foodCategory = foodCategoryService.deleteCategory(id);
+        FoodCategoryResponseDTO foodCategory = foodCategoryService.deleteCategoryById(id);
         return new ResponseEntity<>(foodCategory,HttpStatus.OK);
     }
 
