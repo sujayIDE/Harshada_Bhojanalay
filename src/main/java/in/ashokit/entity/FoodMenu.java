@@ -15,4 +15,8 @@ public class FoodMenu {
     private String foodDescription;
     private Double price;
     private Boolean available;
+
+    @ManyToOne
+    @JoinColumn(name = "category_id")
+    private FoodCategory foodCategory;
 }
