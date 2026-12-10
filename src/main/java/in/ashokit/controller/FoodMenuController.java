@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.*;
 import javax.net.ssl.HttpsURLConnection;
 import java.util.List;
 
-@Controller
+@RestController
 @RequestMapping("/api/foodMenu")
 public class FoodMenuController {
 
