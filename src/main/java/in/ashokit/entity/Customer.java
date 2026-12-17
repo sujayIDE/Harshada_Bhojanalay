@@ -1,5 +1,6 @@
 package in.ashokit.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -17,8 +18,14 @@ public class Customer {
     private String customerEmail;
     private String customerPhone;
     private String customerAddress;
+
+    @JsonIgnore
     private String password;
 
     @OneToMany(mappedBy = "customer")
+    @JsonIgnore
     private List<TiffinSubscription> subscriptions;
+
+    @OneToMany(mappedBy = "customer")
+    private List<FoodOrder> foodOrders;
 }
