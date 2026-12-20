@@ -16,8 +16,13 @@ public class FoodOrder {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long orderId;
+
     private LocalDateTime orderDateTime;
     private BigDecimal totalAmount;
+    private String deliveryAddress;
+    private String officeName;
+    private String floorOrDepartment;
+    private String deliveryInstructions;
 
     @Enumerated(value = EnumType.STRING)
     private OrderStatus orderStatus;
@@ -26,7 +31,7 @@ public class FoodOrder {
     @JoinColumn(name = "customer_id")
     private Customer customer;
 
-    @OneToMany(mappedBy = "foodOrder")
+    @OneToMany(mappedBy = "foodOrder", cascade = CascadeType.ALL)
     private List<OrderItem> orderItems;
 
 }

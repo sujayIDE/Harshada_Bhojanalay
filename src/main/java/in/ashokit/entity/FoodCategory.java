@@ -1,5 +1,6 @@
 package in.ashokit.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -17,5 +18,6 @@ public class FoodCategory {
     private String description;
 
     @OneToMany(mappedBy = "foodCategory")
+    @JsonIgnore
     private List<FoodMenu> foodMenuList;
 }

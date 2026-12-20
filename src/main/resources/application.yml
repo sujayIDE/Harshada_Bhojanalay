@@ -16,3 +16,14 @@ spring:
       hibernate:
         format_sql: true
     database-platform: org.hibernate.dialect.MySQLDialect
+
+# OpenWA Configuration
+openwa:
+  base-url: http://localhost:2785
+  session-id: 551beb7e-f2f0-487a-9316-3b2c8411f2b3
+  api-key: ${OPENWA_API_KEY}
+
+# JWT Configuration
+jwt:
+  secret: cYFE12aUqP+sPmCkK+iRXtjfH4b+1oCdBwZ3jt8NuGQ=
+  expiration: 86400000

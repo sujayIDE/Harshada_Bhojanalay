@@ -1,3 +1,4 @@
+
 package in.ashokit.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -10,6 +11,7 @@ import java.util.List;
 @Table(name = "customer")
 @Data
 public class Customer {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long customerId;
@@ -17,7 +19,12 @@ public class Customer {
     private String customerName;
     private String customerEmail;
     private String customerPhone;
-    private String customerAddress;
+
+    // Office delivery details
+    private String deliveryAddress;
+    private String officeName;
+    private String floorOrDepartment;
+    private String deliveryInstructions;
 
     @JsonIgnore
     private String password;
@@ -27,5 +34,6 @@ public class Customer {
     private List<TiffinSubscription> subscriptions;
 
     @OneToMany(mappedBy = "customer")
+    @JsonIgnore
     private List<FoodOrder> foodOrders;
 }

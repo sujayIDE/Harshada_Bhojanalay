@@ -1,3 +1,4 @@
+
 package in.ashokit.dto;
 
 public record CustomerResponseDTO(
@@ -5,6 +6,9 @@ public record CustomerResponseDTO(
         String customerName,
         String customerEmail,
         String customerPhone,
-        String customerAddress
+        String deliveryAddress,
+        String officeName,
+        String floorOrDepartment,
+        String deliveryInstructions
 ) {
 }

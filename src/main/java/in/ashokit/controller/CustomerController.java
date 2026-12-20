@@ -2,8 +2,12 @@ package in.ashokit.controller;
 
 import in.ashokit.dto.CustomerRequestDTO;
 import in.ashokit.dto.CustomerResponseDTO;
+import in.ashokit.dto.LoginRequestDTO;
+import in.ashokit.dto.LoginResponseDTO;
 import in.ashokit.entity.TiffinSubscription;
+import in.ashokit.service.CustomerAuthService;
 import in.ashokit.service.CustomerService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -17,6 +21,9 @@ public class CustomerController {
 
     @Autowired
     private CustomerService customerService;
+
+    @Autowired
+    private CustomerAuthService customerAuthService;
 
     @PostMapping("/saveCustomer")
     public ResponseEntity<CustomerResponseDTO> saveCustomer(@RequestBody CustomerRequestDTO customerRequestDTO)
@@ -50,6 +57,16 @@ public class CustomerController {
     {
         CustomerResponseDTO customerResponseDTO = customerService.deleteCustomerById(id);
         return new ResponseEntity<>(customerResponseDTO,HttpStatus.OK);
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<LoginResponseDTO> login(
+            @Valid @RequestBody LoginRequestDTO requestDTO) {
+
+        LoginResponseDTO response =
+                customerAuthService.login(requestDTO);
+
+        return ResponseEntity.ok(response);
     }
 
 }

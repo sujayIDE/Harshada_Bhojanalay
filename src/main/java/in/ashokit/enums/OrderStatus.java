@@ -1,3 +1,4 @@
+
 package in.ashokit.enums;
 
 public enum OrderStatus {
@@ -5,6 +6,7 @@ public enum OrderStatus {
     CONFIRMED,
     PREPARING,
     READY,
+    OUT_FOR_DELIVERY,
     DELIVERED,
     CANCELLED
 }
